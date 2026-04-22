@@ -1,0 +1,31 @@
+@page
+@model RazorPhonebook.Pages.AboutModel
+
+@{
+    ViewData["Title"] = "Category Statistics";
+}
+
+<h2>Category Statistics</h2>
+
+<table>
+    <tr>
+        <th>
+            Category
+        </th>
+        <th>
+            People
+        </th>
+    </tr>
+
+    @foreach (var item in Model.Phones)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Category)
+            </td>
+            <td>
+                @item.PersonCount
+            </td>
+        </tr>
+    }
+</table>
